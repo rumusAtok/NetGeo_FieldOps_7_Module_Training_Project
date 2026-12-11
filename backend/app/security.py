@@ -1,4 +1,5 @@
 """Standard-library HMAC token + PBKDF2 for a teaching lab, not an enterprise identity provider."""
+
 import base64
 import hashlib
 import hmac
@@ -18,7 +19,9 @@ def verify_password(password: str, encoded: str) -> bool:
         method, rounds, salt, digest = encoded.split("$")
         if method != "pbkdf2_sha256":
             return False
-        actual = hashlib.pbkdf2_hmac("sha256", password.encode(), bytes.fromhex(salt), int(rounds))
+        actual = hashlib.pbkdf2_hmac(
+            "sha256", password.encode(), bytes.fromhex(salt), int(rounds)
+        )
         return hmac.compare_digest(actual, bytes.fromhex(digest))
     except (ValueError, TypeError):
         return False

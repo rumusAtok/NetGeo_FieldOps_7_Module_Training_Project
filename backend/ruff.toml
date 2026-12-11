@@ -1,0 +1,11 @@
+target-version = "py311"
+line-length = 88
+
+[lint]
+extend-select = ["B", "BLE"]
+
+[lint.flake8-bugbear]
+extend-immutable-calls = [
+    "fastapi.Depends",
+    "fastapi.File",
+]
