@@ -55,7 +55,7 @@ export default function App(){
   await action(()=>api(`/api/work-orders/${chosen.id}/incidents`,token,'POST',{severity,message:incidentMessage}),`Incident reported for #${chosen.id}`);setIncidentMessage('')}
  return <div className="app">
    <aside className="sidebar">
-     <div className="brand"><span className="brand-logo"><Activity size={22}/></span><div><strong>FIELDOPS</strong><small>TRAINING LAB</small></div></div>
+     <div className="brand"><span className="brand-logo"><Activity size={22}/></span><div><strong>FIELDOPS-MANTUL-MIRZA</strong><small>TRAINING LAB</small></div></div>
      <div className="env-label">SIMULATED WORKLOAD</div>
      <div className="navigation">
        <button className={tab==='orders'?'active':''} onClick={()=>setTab('orders')}><ClipboardList size={18}/>Work orders</button>
